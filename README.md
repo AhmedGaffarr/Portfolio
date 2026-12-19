@@ -1,76 +1,76 @@
-# Ahmed Hassan — Portfolio
+# Ahmed Hassan — Personal Portfolio
 
-Next.js 16 · React 19 · Tailwind CSS v4 · TypeScript
+A modern, bilingual personal portfolio website designed to showcase my professional experience, technical skills, projects, education, and certifications as a Computer Science graduate.
 
-## Run it
+## Technology Stack
+
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS v4
+- Web3Forms
+
+## Key Features
+
+- Responsive design across desktop and mobile devices.
+- Bilingual support for English and Arabic.
+- Right-to-left (RTL) support for Arabic.
+- Dark and light themes with persistent user preferences.
+- Automatic language detection.
+- Reusable UI components and a consistent design system.
+- Centralized portfolio content management.
+- Contact form integration.
+- Accessibility support, including reduced-motion preferences.
+
+## Getting Started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/AhmedGaffarr/REPOSITORY-NAME.git
+```
+
+Install dependencies:
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
 ```
 
-- `/` redirects to `/en` or `/ar` (saved choice → browser language → English)
-- `/en`, `/ar` — home (sections are built one by one)
-- `/en/styleguide` — the live design system
+Start the development server:
 
-## Languages & themes
-
-- UI text lives in `src/i18n/dictionaries/en.ts` and `ar.ts` (TypeScript makes sure both have the same keys)
-- Arabic pages render right-to-left with IBM Plex Sans Arabic
-- Dark is the default; light mode is saved in the browser. Both palettes are in `globals.css`
-
-## Structure
-
+```bash
+npm run dev
 ```
+
+Open http://localhost:3000 in your browser.
+
+## Project Structure
+
+```text
 src/
-  app/
-    globals.css        ← design tokens (colors, type, radius, motion, dark/light)
-    [lang]/layout.tsx  ← fonts, metadata, <html lang dir>, navbar
-    [lang]/page.tsx    ← home
-    [lang]/styleguide/ ← design system preview
-    icon.svg, favicon.ico, apple-icon.png
-  components/
-    layout/            ← Navbar, ThemeToggle, LanguageSwitch
-    sections/          ← page sections
-    ui/                ← Logo, LineMotif, SectionHeading, Button, Tag, Reveal
-  i18n/                ← locales + EN/AR dictionaries
-  lib/sections.ts      ← section order (drives the navbar)
-  proxy.ts             ← redirects / to /en or /ar
-  data/profile.ts      ← ALL content (edit text here)
-  fonts/               ← self-hosted Manrope + Inter (variable)
-public/brand/          ← logo files
+├── app/          # Pages, layouts and global styles
+├── components/   # Reusable UI and layout components
+├── i18n/         # English and Arabic translations
+├── lib/          # Application utilities
+├── data/         # Portfolio content
+├── fonts/        # Self-hosted fonts
+└── proxy.ts      # Language-based routing
+
+public/brand/     # Branding assets
 ```
 
-## Design tokens (Tailwind classes)
+## Environment Configuration
 
-| Token | Hex | Class examples |
-|---|---|---|
-| ink / ink-2 / ink-3 | #0B0D10 / #11151B / #171C23 | `bg-ink`, `bg-ink-2` |
-| line / line-strong | #252B34 / #343C48 | `border-line` |
-| bone | #F2F0EA | `text-bone` |
-| mist / fog | #969DA8 / #5F6672 | `text-mist` |
-| signal | #4C6FFF | `bg-signal`, `text-signal` |
-| navy | #173B72 | `bg-navy` |
+To enable the contact form, create a `.env.local` file and configure your Web3Forms access key:
 
-Type: `text-display`, `text-h1`, `text-h2`, `text-h3`, `text-lead`, `eyebrow` ·
-Layout: `container-page`, `section-y` · Fonts: `font-display` (Manrope), `font-sans` (Inter)
+```env
+NEXT_PUBLIC_WEB3FORMS_KEY=your-key-here
+```
 
-## Rules
+## Author
 
-- ~85% charcoal / off-white / grey, ~15% blue
-- Corners 4–10px — never bubbly
-- Motion: lines draw, content rises 16px, images scale to 1.02 — nothing bounces
-- Respects `prefers-reduced-motion`
+**Ahmed Hassan**
 
-## Contact form (one-time setup)
+Computer Science Graduate | Data Engineering | Artificial Intelligence
 
-The form sends messages to your inbox through [Web3Forms](https://web3forms.com) (free, no account).
-
-1. Go to https://web3forms.com, enter `ahmed.gaffarabuzaid@gmail.com`, and copy the access key from the email you receive.
-2. Create a file called `.env.local` in the project folder containing:
-   ```
-   NEXT_PUBLIC_WEB3FORMS_KEY=your-key-here
-   ```
-3. Restart `npm run dev`. When deploying (e.g. Vercel), add the same variable in the project's Environment Variables.
-
-Without a key the form shows a friendly error pointing visitors to email / WhatsApp.
+[GitHub](https://github.com/AhmedGaffarr)
